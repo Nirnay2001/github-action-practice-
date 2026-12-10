@@ -12,7 +12,7 @@ Set the `PORT` environment variable to use a different port.
 
 ## Run with Docker Compose
 
-Pull the image and start the app:
+Pull the image and start the app: hello
 
 ```sh
 docker compose pull
