@@ -1,9 +1,14 @@
 name: nodeJS deployment to EC2
 
-on: push
-  #workflow_dispatch:  
-  #schedule:
-  #  - cron: "*/5 * * * *"
+on: 
+  workflow_dispatch:
+  
+  push:
+    branches:
+      - main
+      - '!test'
+    paths-ignore:
+      - README.md
 
 
 
