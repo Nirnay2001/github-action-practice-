@@ -41,4 +41,4 @@ Open [http://localhost:3000](http://localhost:3000). Stop the app with `Ctrl+C`,
 
 Run `npm test` for unit tests and `npm run check` to check JavaScript syntax. GitHub Actions runs both checks on pushes and pull requests with Node.js 20 and 22.
 
-test ignore path 
+test ignore path test again
