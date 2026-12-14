@@ -46,9 +46,9 @@ jobs:
                 name: Tests
                 path: test-report.html
 
-    Test-coverage:
+    Code-coverage:
         needs: Unit-Testing
-        name: Test coverage
+        name: Code coverage
         runs-on: ubuntu-latest
         steps:
             - name: Checkout Repository
@@ -62,12 +62,12 @@ jobs:
             - name: Install dependencies
               run: npm install
             
-            - name: Run test coverage
+            - name: Run code coverage
               run: npm run coverage:report
             
             - name: Coverage report
               uses: actions/upload-artifact@v7
               with: 
-                name: Tests
+                name: Code coverage
                 path: coverage/index.html
                 
