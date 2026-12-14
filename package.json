@@ -4,8 +4,10 @@
   "private": true,
   "description": "A friendly, interactive learning dashboard built with Node.js",
   "scripts": {
-    "check": "node --check server.js && node --check public/course-data.js && node --check public/app.js",
+    "check": "node --check server.js && node --check public/course-data.js && node --check public/app.js && node --check html-test-reporter.js && node --check coverage-html.js",
     "test": "node --test",
+    "test:report": "node --test --test-reporter=./html-test-reporter.js --test-reporter-destination=test-report.html",
+    "coverage:report": "node coverage-html.js",
     "start": "node server.js"
   },
   "engines": {
