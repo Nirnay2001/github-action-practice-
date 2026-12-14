@@ -40,6 +40,6 @@ jobs:
             - name: Test Report
               uses: actions/upload-artifact@v7
               with:
-                name: JEST Tests
+                name: Tests
                 path: test-report.html
                 
