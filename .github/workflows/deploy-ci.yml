@@ -1,0 +1,38 @@
+name: learnspace-workflow
+
+on:
+    workflow_dispatch:
+
+    push:
+        branches: 
+            - main
+            - feature
+        paths-ignore: 
+            - README.md
+    
+    pull_request: 
+        types: 
+            - opened
+            - closed
+        paths-ignore: 
+            - README.md
+        branches: 
+            - main
+            - feature
+        
+
+jobs:
+    Unit-Testing:
+        name: Unit test
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+            - name: Setup NodeJs version - 24 
+              uses: actions/setup-node@v7
+              with:
+                node-version: 24
+            - name: Install dependencies
+              run: npm install
+            - name: Run unit test
+              run: npm test

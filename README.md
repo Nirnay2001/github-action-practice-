@@ -39,6 +39,6 @@ Open [http://localhost:3000](http://localhost:3000). Stop the app with `Ctrl+C`,
 
 ## Test and check
 
-Run `npm test` for unit tests and `npm run check` to check JavaScript syntax. GitHub Actions runs both checks on pushes and pull requests with Node.js 20 and 22.
+Run `npm test` for unit tests, `npm run test:report` to generate `test-report.html`, and `npm run coverage:report` to generate `coverage/index.html` with line, function, and branch coverage. Coverage includes source files loaded by the test run. `npm run check` checks JavaScript syntax. GitHub Actions runs the checks with Node.js 20 and 22 and uploads both HTML reports as workflow artifacts.
 
 test ignore path test again
