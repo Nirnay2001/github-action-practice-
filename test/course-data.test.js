@@ -19,7 +19,7 @@ test("creates independent copies of the course catalog", () => {
 });
 
 test("filters courses by category", () => {
-  const designCourses = getVisibleCourses(createCourses(), { category: "Design" });
+  const designCourses = getVisibleCourses(createCourses(), { category: "Designhhg" });
 
   assert.deepEqual(designCourses.map((course) => course.id), ["design", "writing"]);
 });
