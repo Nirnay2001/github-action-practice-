@@ -79,7 +79,7 @@ jobs:
                 path: coverage/index.html
                 retention-days: 1
                 
-    Docker-login:
+    Docker:
       needs: [Code-coverage, Unit-Testing]
       name: Containerization
       runs-on: ubuntu-latest
@@ -106,3 +106,22 @@ jobs:
             context: .
             push: true
             tags: ${{secrets.DOCKER_USERNAME}}/course-app:${{github.sha}}
+
+    dev-deploy:
+      needs: Docker
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v4
+
+        - name: Install kubectl CLI
+          uses: azure/setup-kubectl@v4
+          with:
+            version: 'v1.36.8'
+
+        - name: Fetch Kubernetes Cluster Details
+          run: |
+            kubectl version 
+            kubectl get nodes
+        
+        
