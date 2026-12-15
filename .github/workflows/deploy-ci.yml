@@ -42,7 +42,7 @@ jobs:
               run: npm run test:report
             
             - name: Test Report
-              if: failure() && (steps.nodejs-unit-test.outcome == 'failure' || steps.nodejs-unit-test.outcome == 'success')
+              if: always()
               uses: actions/upload-artifact@v7
               continue-on-error: true
               with:
