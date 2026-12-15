@@ -36,7 +36,7 @@ jobs:
               with:
                 node-version: ${{matrix.nodejs_version}}
             
-            - name: Cache NPM dependencies
+            - name: Cache npm dependencies
               uses: actions/cache@v6
               with:
                 path: node_modules
