@@ -59,6 +59,28 @@ function formatPercent(hit, total) {
   return total ? `${((hit / total) * 100).toFixed(1)}%` : "n/a";
 }
 
+function formatCoverage(hit, total) {
+  return `${hit}/${total} (${formatPercent(hit, total)})`;
+}
+
+function getTotals(records) {
+  return records.reduce((summary, record) => ({
+    linesFound: summary.linesFound + record.linesFound,
+    linesHit: summary.linesHit + record.linesHit,
+    functionsFound: summary.functionsFound + record.functionsFound,
+    functionsHit: summary.functionsHit + record.functionsHit,
+    branchesFound: summary.branchesFound + record.branchesFound,
+    branchesHit: summary.branchesHit + record.branchesHit,
+  }), {
+    linesFound: 0,
+    linesHit: 0,
+    functionsFound: 0,
+    functionsHit: 0,
+    branchesFound: 0,
+    branchesHit: 0,
+  });
+}
+
 function resolveSource(source) {
   const filePath = path.resolve(root, source.replace(/[\\/]/g, path.sep));
   const relativePath = path.relative(root, filePath);
@@ -88,21 +110,7 @@ function renderFile(record, index) {
 }
 
 function createReport(records) {
-  const totals = records.reduce((summary, record) => ({
-    linesFound: summary.linesFound + record.linesFound,
-    linesHit: summary.linesHit + record.linesHit,
-    functionsFound: summary.functionsFound + record.functionsFound,
-    functionsHit: summary.functionsHit + record.functionsHit,
-    branchesFound: summary.branchesFound + record.branchesFound,
-    branchesHit: summary.branchesHit + record.branchesHit,
-  }), {
-    linesFound: 0,
-    linesHit: 0,
-    functionsFound: 0,
-    functionsHit: 0,
-    branchesFound: 0,
-    branchesHit: 0,
-  });
+  const totals = getTotals(records);
   const fileRows = records.map((record, index) => {
     const { relativePath } = resolveSource(record.source);
     return `<tr><td><a href="#file-${index}">${escapeHtml(relativePath)}</a></td><td>${formatPercent(record.linesHit, record.linesFound)}</td><td>${formatPercent(record.functionsHit, record.functionsFound)}</td><td>${formatPercent(record.branchesHit, record.branchesFound)}</td></tr>`;
@@ -155,6 +163,26 @@ function createReport(records) {
 `;
 }
 
+function printCoverageSummary(records) {
+  const rows = records.map((record) => ({
+    File: resolveSource(record.source).relativePath,
+    Lines: formatCoverage(record.linesHit, record.linesFound),
+    Functions: formatCoverage(record.functionsHit, record.functionsFound),
+    Branches: formatCoverage(record.branchesHit, record.branchesFound),
+  }));
+  const totals = getTotals(records);
+
+  rows.push({
+    File: "All files",
+    Lines: formatCoverage(totals.linesHit, totals.linesFound),
+    Functions: formatCoverage(totals.functionsHit, totals.functionsFound),
+    Branches: formatCoverage(totals.branchesHit, totals.branchesFound),
+  });
+
+  console.log("\nCoverage summary:");
+  console.table(rows);
+}
+
 fs.mkdirSync(coverageDirectory, { recursive: true });
 
 const testRun = spawnSync(process.execPath, [
@@ -170,6 +198,7 @@ if (testRun.error) {
 
 const records = parseLcov(fs.readFileSync(lcovPath, "utf8"));
 fs.writeFileSync(reportPath, createReport(records));
+printCoverageSummary(records);
 console.log(`HTML coverage report written to ${path.relative(root, reportPath)}`);
 
 process.exitCode = testRun.status === null ? 1 : testRun.status;
