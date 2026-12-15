@@ -28,6 +28,7 @@ jobs:
           matrix:
             nodejs_version: [18,20,24]
         runs-on: ubuntu-latest
+        
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
@@ -59,16 +60,12 @@ jobs:
         needs: Unit-Testing
         name: Code coverage
         runs-on: ubuntu-latest
+        container: 
+          image: node:24
         continue-on-error: true
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
-
-            - name: Setup NodeJs version - 24
-              uses: actions/setup-node@v7
-              with:
-                node-version: 24
-
             - name: Install dependencies
               run: npm install
             
