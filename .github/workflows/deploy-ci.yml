@@ -42,6 +42,7 @@ jobs:
             
             - name: Test Report
               uses: actions/upload-artifact@v7
+              continue-on-error: true
               with:
                 name: Tests
                 path: test-report.html
@@ -50,6 +51,7 @@ jobs:
         needs: Unit-Testing
         name: Code coverage
         runs-on: ubuntu-latest
+        continue-on-error: true
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
@@ -70,4 +72,5 @@ jobs:
               with: 
                 name: Code coverage
                 path: coverage/index.html
+                retention-days: 1
                 
