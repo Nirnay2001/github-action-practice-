@@ -102,3 +102,10 @@ jobs:
             context: .
             push: false
             tags: ${{secrets.DOCKER_USERNAME}}/course-app:${{github.sha}}
+          
+        - name: Docker push
+          uses: docker/build-push-action@v7
+          with:
+            context: .
+            push: true
+            tags: ${{secrets.DOCKER_USERNAME}}/course-app:${{github.sha}}
