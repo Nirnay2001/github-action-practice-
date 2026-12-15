@@ -83,7 +83,7 @@ jobs:
                 retention-days: 1
                 
     Docker-login:
-      needs: Code-coverage
+      needs: [Code-coverage, Unit-Testing]
       name: Docker login
       runs-on: ubuntu-latest
       steps:
