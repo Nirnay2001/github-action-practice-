@@ -27,7 +27,7 @@ jobs:
         strategy:
           matrix:
             nodejs_version: [18,20,24]
-        runs-on: ubuntu-latest
+        runs-on: self-hosted
         
         steps:
             - name: Checkout Repository
@@ -110,12 +110,23 @@ jobs:
     dev-deploy:
       needs: Docker
       
-      if: github.event_name == 'push' && github.ref == 'refs/heads/feature'
+      name: Dev deploy
       runs-on: ubuntu-latest
       
       steps:
         - name: Checkout Repository
           uses: actions/checkout@v4 
+
+        - name: Configure AWS Credentials
+          uses: aws-actions/configure-aws-credentials@v4
+          with:
+            aws-access-key-id: ${{secrets.AWS_ACCESS_KEY}}
+            aws-secret-access-key: ${{secrets.AWS_SECRET_KEY}}
+            aws-region: us-east-1
+
+        - name: Verify AWS Connection
+          run: |
+            aws sts get-caller-identity
           
         - name: Connect with Kubernetes 
           uses: azure/k8s-set-context@v5
