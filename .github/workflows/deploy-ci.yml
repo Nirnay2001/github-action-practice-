@@ -125,6 +125,14 @@ jobs:
           uses: azure/setup-kubectl@v4
           with:
             version: 'v1.36.8'
+        
+        - name: Debug Network
+          run: |
+            whoami
+            hostname
+            ip addr
+            ip route
+            curl -k --connect-timeout 5 https://192.168.49.2:8443/readyz
 
         - name: Fetch Kubernetes Cluster Details 
           run: |
