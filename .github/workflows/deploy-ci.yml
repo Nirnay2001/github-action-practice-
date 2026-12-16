@@ -159,9 +159,9 @@ jobs:
             fi
 
             nohup aws ssm start-session \
-              --target "$EC2_INSTANCE_ID" \
+              --target "$52.54.55.75" \
               --document-name AWS-StartPortForwardingSessionToRemoteHost \
-              --parameters "{\"host\":[\"$MINIKUBE_API_HOST\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
+              --parameters "{\"host\":[\"$192.168.49.2\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
               > "$RUNNER_TEMP/ssm-session.log" 2>&1 &
             echo $! > "$RUNNER_TEMP/ssm-session.pid"
 
