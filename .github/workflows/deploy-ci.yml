@@ -148,7 +148,7 @@ jobs:
           with:
             version: 'v1.36.8'
 
-        - name: Start SSM tunnel to Minikube
+        - name: Start SSM tunnel to Minikubes
           env:
             EC2_INSTANCE_ID: ${{vars.EC2_INSTANCE_ID}}
             MINIKUBE_API_HOST: ${{vars.MINIKUBE_API_HOST}}
