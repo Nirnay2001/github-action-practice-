@@ -111,7 +111,7 @@ jobs:
       needs: Docker
       
       if: github.event_name == 'push' && github.ref == 'refs/heads/feature'
-      runs-on: self-hosted
+      runs-on: ubuntu-latest
       
       steps:
         - name: Checkout Repository
