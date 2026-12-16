@@ -2,11 +2,11 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: learnspace
-  namespace: ${K8S_NAMESPACE}
+  namespace: _{_K8S_NAMESPACE_}_
   labels:
     app: learnspace
 spec:
-  replicas: 2
+  replicas: _{_REPLICAS_}_
   selector:
     matchLabels:
       app: learnspace
@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: learnspace
-          image: nirnay2001/nodejs-github:latest
+          image: _{_IMAGE_}_
           imagePullPolicy: Always
           ports:
             - name: http

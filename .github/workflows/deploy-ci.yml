@@ -206,5 +206,18 @@ jobs:
           run: |
             kubectl version
             kubectl get nodes
-        
+
+        - name: Replace token in Manifest file
+          uses: cschleiden/replace-tokens@v1
+          with:
+            tokenPrefix: '_{_'
+            tokenSuffix: '_}_'
+            files: '["kubernetes/*.yaml"]'
+          env:
+            K8S_NAMESPACE: ${{ vars.K8S_NAMESPACE }}
+            REPLICAS: ${{vars.REPLICAS}}
+            IMAGE: ${{env.DOCKER_IMG}}
+        - name: check kubernate file
+          run: |
+            cat kubernetes/*.yaml
         
