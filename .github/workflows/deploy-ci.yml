@@ -121,12 +121,12 @@ jobs:
             kubeconfig: ${{secrets.KUBECONFIG}}
             
 
-        - name: Install kubectl CLI
+        - name: Install kubectl CLIs
           uses: azure/setup-kubectl@v4
           with:
             version: 'v1.36.8'
 
-        - name: Fetch Kubernetes Cluster Details
+        - name: Fetch Kubernetes Cluster Details 
           run: |
             kubectl version
             kubectl get nodes
