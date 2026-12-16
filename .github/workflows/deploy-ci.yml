@@ -112,7 +112,14 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: Checkout Repository
-          uses: actions/checkout@v4
+          uses: actions/checkout@v4 
+          
+        - name: Connect with Kubernetes 
+          uses: azure/k8s-set-context@v5
+          with:
+            method: kubeconfig
+            kubeconfig: ${{secrets.KUBECONFIG}}
+            
 
         - name: Install kubectl CLI
           uses: azure/setup-kubectl@v4
@@ -121,7 +128,7 @@ jobs:
 
         - name: Fetch Kubernetes Cluster Details
           run: |
-            kubectl version 
-            
+            kubectl version
+            kubectl get nodes
         
         
