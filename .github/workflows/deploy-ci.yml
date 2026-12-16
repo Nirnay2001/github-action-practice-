@@ -153,15 +153,20 @@ jobs:
             EC2_INSTANCE_ID: ${{vars.EC2_INSTANCE_ID}}
             MINIKUBE_API_HOST: ${{vars.MINIKUBE_API_HOST}}
           run: |
-            if [ -z "$52.54.55.75" ] || [ -z "$192.168.49.2" ]; then
+            if [ -z "$EC2_INSTANCE_ID" ] || [ -z "$MINIKUBE_API_HOST" ]; then
               echo "::error::Set the EC2_INSTANCE_ID and MINIKUBE_API_HOST repository variables."
               exit 1
             fi
 
+            if [[ ! "$EC2_INSTANCE_ID" =~ ^i-[0-9a-f]{8,17}$ ]]; then
+              echo "::error::EC2_INSTANCE_ID must be an EC2 instance ID (i-...), not a public IP address."
+              exit 1
+            fi
+
             nohup aws ssm start-session \
-              --target "$52.54.55.75" \
+              --target "$EC2_INSTANCE_ID" \
               --document-name AWS-StartPortForwardingSessionToRemoteHost \
-              --parameters "{\"host\":[\"$192.168.49.2\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
+              --parameters "{\"host\":[\"$MINIKUBE_API_HOST\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
               > "$RUNNER_TEMP/ssm-session.log" 2>&1 &
             echo $! > "$RUNNER_TEMP/ssm-session.pid"
 
