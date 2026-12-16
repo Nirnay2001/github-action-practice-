@@ -153,7 +153,7 @@ jobs:
             EC2_INSTANCE_ID: ${{vars.EC2_INSTANCE_ID}}
             MINIKUBE_API_HOST: ${{vars.MINIKUBE_API_HOST}}
           run: |
-            if [ -z "$EC2_INSTANCE_ID" ] || [ -z "$MINIKUBE_API_HOST" ]; then
+            if [ -z "$52.54.55.75" ] || [ -z "$192.168.49.2" ]; then
               echo "::error::Set the EC2_INSTANCE_ID and MINIKUBE_API_HOST repository variables."
               exit 1
             fi
