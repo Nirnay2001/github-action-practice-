@@ -109,7 +109,10 @@ jobs:
 
     dev-deploy:
       needs: Docker
-      runs-on: ubuntu-latest
+      
+      if: github.event_name == 'push' && github.ref == 'refs/heads/feature'
+      runs-on: self-hosted
+      
       steps:
         - name: Checkout Repository
           uses: actions/checkout@v4 
@@ -132,7 +135,6 @@ jobs:
             hostname
             ip addr
             ip route
-            curl -k --connect-timeout 5 https://192.168.49.2:8443/readyz
 
         - name: Fetch Kubernetes Cluster Details 
           run: |
