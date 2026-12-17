@@ -207,7 +207,7 @@ jobs:
             kubectl version
             kubectl get nodes
 
-        - name: Replace token in Manifest file
+        - name: Replace token in Manifest files
           uses: cschleiden/replace-tokens@v1
           with:
             tokenPrefix: '_{_'
