@@ -217,7 +217,8 @@ jobs:
             K8S_NAMESPACE: ${{ vars.K8S_NAMESPACE }}
             REPLICAS: ${{vars.REPLICAS}}
             IMAGE: ${{env.DOCKER_IMG}}
-        - name: check kubernate file
+        - name: Deploy in Dev env
           run: |
-            cat kubernetes/*.yaml
+            kubectl apply -f kubernetes/namespace.yaml
+            kubectl apply -f kubernetes
         
