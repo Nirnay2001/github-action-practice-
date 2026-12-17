@@ -3,14 +3,11 @@ kind: Service
 metadata:
   name: learnspace
   namespace: _{_K8S_NAMESPACE_}_
-  labels:
-    app: learnspace
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     app: learnspace
   ports:
-    - name: http
-      port: 3000
-      targetPort: http
+    - port: 3000
+      targetPort: 3000
       protocol: TCP
