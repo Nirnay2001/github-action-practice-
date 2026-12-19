@@ -366,7 +366,7 @@ jobs:
             kubectl apply -f kubernetes
     
 
-    Integration-Testing-Prod:
+    Integration-Testing-Prods:
       needs: Prod-deploy
       name: Integration Testing prodction
       runs-on: ubuntu-latest
