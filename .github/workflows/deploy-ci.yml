@@ -109,10 +109,11 @@ jobs:
             tags: ${{env.DOCKER_IMG}}
 
     dev-deploy:
+      if: github.event_name == 'pull_request' && github.event.action == 'opened' && startsWith(github.head_ref, 'feature/')
       needs: Docker
       
       name: Dev deploy
-      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      
       runs-on: ubuntu-latest
       environment: 
         name: Development
@@ -247,10 +248,11 @@ jobs:
           run: node --test test/integration/test_integration.js
 
     Prod-deploy:
-      needs: Integration-Testing-Dev
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      needs: Docker
       
       name: Prod deploy
-      if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+      
       runs-on: ubuntu-latest
       environment: 
         name: production
