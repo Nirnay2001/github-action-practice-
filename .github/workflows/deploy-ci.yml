@@ -111,6 +111,9 @@ jobs:
       name: Dev deploy
       if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
       runs-on: ubuntu-latest
+      environment: 
+        name: Development
+        url: ${{env.APPLICATION_URL}}
       
       steps:
         - name: Checkout Repository
