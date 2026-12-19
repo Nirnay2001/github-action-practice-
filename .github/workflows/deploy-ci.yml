@@ -4,11 +4,6 @@ on:
     workflow_dispatch:
 
     push:
-        branches: 
-            - main
-            - feature
-        paths-ignore: 
-            - README.md
     
     pull_request: 
         types: 
@@ -21,6 +16,7 @@ on:
             - feature
 env:
   DOCKER_IMG: ${{secrets.DOCKER_USERNAME}}/course-app:${{github.sha}}
+  APPLICATION_URL: ${{secrets.APPLICATION_URL}}
 
 jobs:
     Unit-Testing:
@@ -112,7 +108,7 @@ jobs:
       needs: Docker
       
       name: Dev deploy
-      if: github.event_name == 'push' && github.ref == 'refs/heads/feature'
+      if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
       runs-on: ubuntu-latest
       
       steps:
@@ -221,4 +217,26 @@ jobs:
           run: |
             kubectl apply -f kubernetes/namespace.yaml
             kubectl apply -f kubernetes
+
+    Integration-Testing:
+      needs: [dev-deploy]
+      name: Integration testing DEV
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout Repository
+          uses: actions/checkout@v4
+          
+        - name: Set-up Node JS version - 24
+          uses: actions/setup-node@v7
+          with:
+            node-version: 24
+
+        - name: Install dependencies
+          run: npm install
+
+        - name: Run integration tests for dev
+          run: node --test test/integration/test_integration.js
+
+        
+
         
