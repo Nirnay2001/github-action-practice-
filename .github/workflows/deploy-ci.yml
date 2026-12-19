@@ -52,6 +52,7 @@ jobs:
               with:
                 name: Tests
                 path: test-report.html
+                retention-days: 1
 
     Code-coverage:
         needs: Unit-Testing
