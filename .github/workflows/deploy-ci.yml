@@ -25,7 +25,8 @@ jobs:
           matrix:
             nodejs_version: [18,20,24]
         runs-on: ubuntu-latest
-        
+        env:
+          APPLICATION_URL: ${{secrets.APPLICATION_URL}}
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
