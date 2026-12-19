@@ -248,7 +248,7 @@ jobs:
           run: node --test test/integration/test_integration.js
 
     Prod-deploy:
-      if: github.ref == 'refs/heads/main'
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       needs: Docker
       
       name: Prod deploy
