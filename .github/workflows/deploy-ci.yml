@@ -109,7 +109,7 @@ jobs:
             tags: ${{env.DOCKER_IMG}}
 
     dev-deploy:
-      if: contains(github.ref, 'feature/')
+      if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'feature/')
       needs: Docker
       
       name: Dev deploy
