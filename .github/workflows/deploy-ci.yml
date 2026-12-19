@@ -62,6 +62,8 @@ jobs:
         container: 
           image: node:24
         continue-on-error: true
+        env:
+          APPLICATION_URL: ${{secrets.APPLICATION_URL}}
         steps:
             - name: Checkout Repository
               uses: actions/checkout@v4
