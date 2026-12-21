@@ -2,14 +2,17 @@ name: learnspace-workflow
 
 on:
   workflow_call:
+    secrets:
+      Application-url:
+        required: true
 
 jobs:
-  reuse-deploy:
+  reuse-Integration-Testing:
     runs-on: ubuntu-latest
     environment:
       name: production
     env:
-      APPLICATION_URL: ${{ secrets.APPLICATION_URL }}
+      APPLICATION_URL: ${{ secrets.Application-url }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
