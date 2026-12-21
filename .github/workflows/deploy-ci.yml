@@ -56,7 +56,7 @@ jobs:
                 retention-days: 1
 
     Code-coverage:
-        needs: Unit-Testing
+        
         name: Code coverage
         runs-on: ubuntu-latest
         container: 
