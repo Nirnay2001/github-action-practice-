@@ -2,6 +2,10 @@ name: learnspace-workflow
 
 on:
   workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
     secrets:
       Application-url:
         required: true
@@ -10,7 +14,7 @@ jobs:
   reuse-Integration-Testing:
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: ${{inputs.environment}}
     env:
       APPLICATION_URL: ${{ secrets.Application-url }}
     steps:
