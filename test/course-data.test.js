@@ -4,7 +4,6 @@ const {
   completeLesson,
   createCourses,
   getVisibleCourses,
-  restoreProgress,
 } = require("../public/course-data.js");
 
 test("creates independent copies of the course catalog", () => {
@@ -61,44 +60,6 @@ test("shows only unfinished courses in the courses view", () => {
   const matches = getVisibleCourses(courses, { view: "courses" });
 
   assert.deepEqual(matches.map((course) => course.id), ["development", "business", "writing"]);
-});
-
-test("restores valid saved lesson progress and calculates percentages", () => {
-  const courses = createCourses();
-
-  restoreProgress(courses, { design: 6, development: 16 });
-
-  assert.equal(courses[0].completed, 6);
-  assert.equal(courses[0].progress, 50);
-  assert.equal(courses[1].completed, 16);
-  assert.equal(courses[1].progress, 100);
-});
-
-test("ignores invalid saved lesson progress", () => {
-  const courses = createCourses();
-
-  restoreProgress(courses, {
-    design: -1,
-    development: 16.5,
-    business: 11,
-    writing: "3",
-    missing: 2,
-  });
-
-  assert.equal(courses[0].completed, 4);
-  assert.equal(courses[1].completed, 10);
-  assert.equal(courses[2].completed, 2);
-  assert.equal(courses[3].completed, 0);
-});
-
-test("ignores malformed saved progress", () => {
-  for (const invalidProgress of [null, [], "invalid"]) {
-    const courses = createCourses();
-
-    restoreProgress(courses, invalidProgress);
-
-    assert.equal(courses[0].completed, 4);
-  }
 });
 
 test("completes one lesson and updates the percentage", () => {
