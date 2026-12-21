@@ -100,9 +100,9 @@ jobs:
           run: |
             mkdir report-${{github.sha}}
             ls
-            sudo mv index.html report-${{github.sha}}
-            sudo mv test-report.html report-${{github.sha}}
-            ls -ltr reports-${{github.sha}}
+            mv index.html report-${{github.sha}}
+            mv test-report.html report-${{github.sha}}
+            ls -ltr report-${{github.sha}}
                 
     Docker:
       needs: [Code-coverage, Unit-Testing]
