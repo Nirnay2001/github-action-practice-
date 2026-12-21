@@ -368,5 +368,5 @@ jobs:
 
     Integration-Testing-Prods:
       needs: Prod-deploy
-      name: Integration Testing prodction
+      name: Integration Testing production
       uses: ./.github/workflows/reusea-integration-testing.yml
