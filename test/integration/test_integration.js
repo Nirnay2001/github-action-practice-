@@ -1,10 +1,19 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
+let hasPrintedApplicationUrl = false;
+
 function applicationUrl() {
   const url = process.env.APPLICATION_URL;
   assert.ok(url, "APPLICATION_URL environment variable is not set");
-  return url.replace(/\/$/, "");
+
+  const normalizedUrl = url.replace(/\/$/, "");
+  if (!hasPrintedApplicationUrl) {
+    console.log(`APPLICATION_URL: ${normalizedUrl}`);
+    hasPrintedApplicationUrl = true;
+  }
+
+  return normalizedUrl;
 }
 
 test("home page is available", async () => {

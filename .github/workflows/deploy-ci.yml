@@ -370,3 +370,5 @@ jobs:
       needs: Prod-deploy
       name: Integration Testing production
       uses: ./.github/workflows/reusea-integration-testing.yml
+      secrets: 
+        Application-url: ${{secrets.APPLICATION_URL}}
