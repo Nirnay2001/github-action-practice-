@@ -99,7 +99,7 @@ jobs:
         - name: Merge test files
           run: |
             mkdir report-${{github.sha}}
-            mv coverage/index.html report-${{github.sha}}
+            mv index.html report-${{github.sha}}
             mv test-report.html report-${{github.sha}}
             ls -ltr reports-${{github.sha}}
                 
