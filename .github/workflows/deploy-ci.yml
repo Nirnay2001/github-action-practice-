@@ -100,8 +100,8 @@ jobs:
           run: |
             mkdir report-${{github.sha}}
             ls
-            mv index.html report-${{github.sha}}
-            mv test-report.html report-${{github.sha}}
+            sudo mv index.html report-${{github.sha}}
+            sudo mv test-report.html report-${{github.sha}}
             ls -ltr reports-${{github.sha}}
                 
     Docker:
