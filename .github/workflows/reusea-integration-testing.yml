@@ -1,0 +1,26 @@
+name: learnspace-workflow
+
+on:
+  workflow_call:
+
+jobs:
+  reuse-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    env:
+      APPLICATION_URL: ${{ secrets.APPLICATION_URL }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up NodeJS version - 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Integration Testing
+        run: node --test test/integration/test_integration.js
