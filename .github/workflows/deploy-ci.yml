@@ -229,23 +229,14 @@ jobs:
     Integration-Testing-Dev:
       needs: [dev-deploy]
       name: Integration testing DEV
-      runs-on: ubuntu-latest
-      env:
-        APPLICATION_URL: ${{secrets.APPLICATION_URL}}
-      steps:
-        - name: Checkout Repository
-          uses: actions/checkout@v4
-          
-        - name: Set-up Node JS version - 24
-          uses: actions/setup-node@v7
-          with:
-            node-version: 24
+      uses: ./.github/workflows/reusea-integration-testing.yml
+      secrets: 
+        Application-url: ${{secrets.APPLICATION_URL}}
+      with:
+        environment: Development
 
-        - name: Install dependencies
-          run: npm install
+      
 
-        - name: Run integration tests for dev
-          run: node --test test/integration/test_integration.js
 
     Prod-deploy:
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -368,7 +359,11 @@ jobs:
 
     Integration-Testing-Prods:
       needs: Prod-deploy
+      
       name: Integration Testing production
+      
       uses: ./.github/workflows/reusea-integration-testing.yml
       secrets: 
         Application-url: ${{secrets.APPLICATION_URL}}
+      with:
+        environment: production
