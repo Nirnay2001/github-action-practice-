@@ -79,6 +79,29 @@ jobs:
                 name: Code coverage
                 path: coverage/index.html
                 retention-days: 1
+
+    reports-S3:
+      needs: [Unit-Testing, Code-coverage]
+      name: AWS S3 - Upload Reports
+      runs-on: ubuntu-latest
+      continue-on-error: true
+      steps:
+        - name: Downloads Unit Test Report
+          uses: actions/download-artifact@v8
+          with:
+            name: Tests
+
+        - name: Downloads Test coverage 
+          uses: actions/download-artifact@v8
+          with:
+            name: Code coverage
+
+        - name: Merge test files
+          run: |
+            mkdir report-${{github.sha}}
+            mv coverage/index.html report-${{github.sha}}
+            mv test-report.html report-${{github.sha}}
+            ls -ltr reports-${{github.sha}}
                 
     Docker:
       needs: [Code-coverage, Unit-Testing]
