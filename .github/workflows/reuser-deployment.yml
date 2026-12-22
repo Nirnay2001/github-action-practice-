@@ -1,0 +1,160 @@
+name: Reuseable deployment
+
+on:
+  workflow_call:
+    inputs:
+        environment:
+            required: true
+            type: string
+        ec2_Intence_id:
+            required: true
+            type: string
+        Minikube_API_host:
+            required: true
+            type: string
+        k8s_namespace:
+            required: true
+            type: string
+        replicas: 
+            required: true
+            type: string
+        docker_img:
+            required: true
+            type: string
+        github_sha:
+          required: true
+          type: string
+
+
+        
+
+    secrets:
+        Application-url:
+            required: true
+
+        aws-access-key:
+            required: true
+        aws-secret-access:
+            required: true
+        kubeconfig:
+            required: true
+        docker_username:
+          required: true
+
+        
+
+jobs:
+  Reuseable-Deployment:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{inputs.environment}}
+      
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.aws-access-key }}
+          aws-secret-access-key: ${{ secrets.aws-secret-access }}
+          aws-region: us-east-1
+
+      - name: Verify AWS Connection
+        run: |
+          aws sts get-caller-identity
+
+      - name: Install Session Manager plugin
+        run: |
+          if ! command -v session-manager-plugin >/dev/null 2>&1; then
+            curl -fsSL "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" \
+              -o "$RUNNER_TEMP/session-manager-plugin.deb"
+            sudo dpkg -i "$RUNNER_TEMP/session-manager-plugin.deb"
+          fi
+
+      - name: Connect with Kubernetes
+        uses: azure/k8s-set-context@v5
+        with:
+          method: kubeconfig
+          kubeconfig: ${{ secrets.kubeconfig }}
+
+      - name: Install kubectl CLI
+        uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.36.8'
+
+      - name: Start SSM tunnel to Minikube
+        env:
+          EC2_INSTANCE_ID: ${{ inputs.ec2_Intence_id }}
+          MINIKUBE_API_HOST: ${{ inputs.Minikube_API_host }}
+        run: |
+          if [ -z "$EC2_INSTANCE_ID" ] || [ -z "$MINIKUBE_API_HOST" ]; then
+            echo "::error::Set the EC2_INSTANCE_ID and MINIKUBE_API_HOST repository variables."
+            exit 1
+          fi
+
+          if [[ ! "$EC2_INSTANCE_ID" =~ ^i-[0-9a-f]{8,17}$ ]]; then
+            echo "::error::EC2_INSTANCE_ID must be an EC2 instance ID (i-...), not a public IP address."
+            exit 1
+          fi
+
+          nohup aws ssm start-session \
+            --target "$EC2_INSTANCE_ID" \
+            --document-name AWS-StartPortForwardingSessionToRemoteHost \
+            --parameters "{\"host\":[\"$MINIKUBE_API_HOST\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
+            > "$RUNNER_TEMP/ssm-session.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/ssm-session.pid"
+
+          connected=false
+          for attempt in $(seq 1 30); do
+            if curl -ksS --connect-timeout 2 https://127.0.0.1:18443/readyz >/dev/null 2>&1; then
+              connected=true
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$connected" != true ]; then
+            cat "$RUNNER_TEMP/ssm-session.log"
+            echo "::error::Could not establish the SSM tunnel to Minikube."
+            exit 1
+          fi
+
+          cluster="$(kubectl config view --minify -o jsonpath='{.contexts[0].context.cluster}')"
+          if [ -z "$cluster" ]; then
+            echo "::error::No Kubernetes cluster found in the KUBECONFIG secret."
+            exit 1
+          fi
+          kubectl config set-cluster "$cluster" \
+            --server=https://127.0.0.1:18443 \
+            --tls-server-name="$MINIKUBE_API_HOST"
+
+      - name: Debug Network
+        run: |
+          whoami
+          hostname
+          ip addr
+          ip route
+
+      - name: Fetch Kubernetes Cluster Details
+        run: |
+          kubectl version
+          kubectl get nodes
+
+      - name: Replace token in Manifest files
+        uses: cschleiden/replace-tokens@v1
+        with:
+          tokenPrefix: '_{_'
+          tokenSuffix: '_}_'
+          files: '["kubernetes/*.yaml"]'
+        env:
+          K8S_NAMESPACE: ${{inputs.k8s_namespace}}
+          REPLICAS: ${{inputs.replicas}}
+          IMAGE: ${{secrets.docker_username}}/course-app:${{inputs.github_sha}}
+
+      - name: Deploy in Dev env
+        run: |
+          kubectl apply -f kubernetes/namespace.yaml
+          kubectl apply -f kubernetes
+            
