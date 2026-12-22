@@ -18,9 +18,7 @@ on:
         replicas: 
             required: true
             type: string
-        docker_img:
-            required: true
-            type: string
+        
         github_sha:
           required: true
           type: string
