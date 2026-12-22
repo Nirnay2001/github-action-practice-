@@ -85,10 +85,10 @@ jobs:
       - name: Start SSM tunnel to Minikube
         env:
           EC2_INSTANCE_ID: ${{ inputs.ec2_Intence_id }}
-          MINIKUBE_API_HOST: ${{ inputs.Minikube_API_host }}
+          Minikube_API_host: ${{ inputs.Minikube_API_host }}
         run: |
-          if [ -z "$EC2_INSTANCE_ID" ] || [ -z "$MINIKUBE_API_HOST" ]; then
-            echo "::error::Set the EC2_INSTANCE_ID and MINIKUBE_API_HOST repository variables."
+          if [ -z "$EC2_INSTANCE_ID" ] || [ -z "$Minikube_API_host" ]; then
+            echo "::error::Set the EC2_INSTANCE_ID and Minikube_API_host repository variables."
             exit 1
           fi
 
@@ -100,7 +100,7 @@ jobs:
           nohup aws ssm start-session \
             --target "$EC2_INSTANCE_ID" \
             --document-name AWS-StartPortForwardingSessionToRemoteHost \
-            --parameters "{\"host\":[\"$MINIKUBE_API_HOST\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
+            --parameters "{\"host\":[\"$Minikube_API_host\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
             > "$RUNNER_TEMP/ssm-session.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/ssm-session.pid"
 
@@ -126,7 +126,7 @@ jobs:
           fi
           kubectl config set-cluster "$cluster" \
             --server=https://127.0.0.1:18443 \
-            --tls-server-name="$MINIKUBE_API_HOST"
+            --tls-server-name="$Minikube_API_host"
 
       - name: Debug Network
         run: |
