@@ -278,9 +278,7 @@ jobs:
     Prod-deploy:
       if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       needs: Docker
-      
       name: Prod deploy
-      
       uses: ./.github/workflows/reuser-deployment.yml
       secrets: 
         Application-url: ${{secrets.APPLICATION_URL}}
