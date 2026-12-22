@@ -288,7 +288,7 @@ jobs:
         aws-secret-access: ${{secrets.AWS_SECRET_KEY}}
         kubeconfig: ${{secrets.KUBECONFIG}}
         docker_username: ${{secrets.DOCKER_USERNAME}}
-        github_sha: ${{github.sha}}
+        
 
 
       with:
@@ -297,6 +297,7 @@ jobs:
         Minikube_API_host: ${{vars.MINIKUBE_API_HOST}}
         k8s_namespace: ${{vars.NAMESPACE}}
         replicas: ${{vars.REPLICAS}}
+        github_sha: ${{github.sha}}
         
       
 
