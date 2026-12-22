@@ -6,7 +6,7 @@ on:
         environment:
             required: true
             type: string
-        ec2_Intence_id:
+        ec2_instance_id:
             required: true
             type: string
         Minikube_API_host:
@@ -84,21 +84,21 @@ jobs:
 
       - name: Start SSM tunnel to Minikube
         env:
-          ec2_Intence_id: ${{ inputs.ec2_Intence_id }}
+          EC2_INSTANCE_ID: ${{ inputs.ec2_instance_id }}
           Minikube_API_host: ${{ inputs.Minikube_API_host }}
         run: |
-          if [ -z "$ec2_Intence_id" ] || [ -z "$Minikube_API_host" ]; then
-            echo "::error::Set the ec2_Intence_id and Minikube_API_host repository variables."
+          if [ -z "$EC2_INSTANCE_ID" ] || [ -z "$Minikube_API_host" ]; then
+            echo "::error::Set the EC2_INSTANCE_ID and MINIKUBE_API_HOST repository variables."
             exit 1
           fi
 
-          if [[ ! "$ec2_Intence_id" =~ ^i-[0-9a-f]{8,17}$ ]]; then
-            echo "::error::ec2_Intence_id must be an EC2 instance ID (i-...), not a public IP address."
+          if [[ ! "$EC2_INSTANCE_ID" =~ ^i-[0-9a-f]{8,17}$ ]]; then
+            echo "::error::EC2_INSTANCE_ID must be an EC2 instance ID (i-...), not a public IP address."
             exit 1
           fi
 
           nohup aws ssm start-session \
-            --target "$ec2_Intence_id" \
+            --target "$EC2_INSTANCE_ID" \
             --document-name AWS-StartPortForwardingSessionToRemoteHost \
             --parameters "{\"host\":[\"$Minikube_API_host\"],\"portNumber\":[\"8443\"],\"localPortNumber\":[\"18443\"]}" \
             > "$RUNNER_TEMP/ssm-session.log" 2>&1 &

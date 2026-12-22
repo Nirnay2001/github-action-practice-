@@ -291,7 +291,7 @@ jobs:
 
       with:
         environment: production
-        ec2_Intence_id: ${{vars.EC2_INSTANCE_ID}}
+        ec2_instance_id: ${{vars.EC2_INSTANCE_ID}}
         Minikube_API_host: ${{vars.MINIKUBE_API_HOST}}
         k8s_namespace: ${{vars.NAMESPACE}}
         replicas: ${{vars.REPLICAS}}
